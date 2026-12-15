@@ -122,6 +122,10 @@ class MiniLMAssetsClass {
       console.log('minilm_download_incomplete');
       throw new Error('minilm_download_incomplete');
     }
+    // The pre-1.0 export no longer loads, so it only takes space once its replacement is here.
+    await FileSystem.deleteAsync(`${this.rootDir()}/${minilmRemote.legacyModelFile}`, {
+      idempotent: true,
+    }).catch(() => {});
     console.log('minilm_download_done');
     return paths;
   }
