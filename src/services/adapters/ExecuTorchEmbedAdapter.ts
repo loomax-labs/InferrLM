@@ -6,6 +6,9 @@ type EmbedSources = {
   tokenizerSource: string;
 };
 
+// react-native-executorch 1.0 takes plain file paths and rejects file:// URIs.
+const toPlainPath = (source: string): string => source.replace(/^file:\/\//, '');
+
 export class ExecuTorchEmbedAdapter implements Embeddings {
   private inner: ExecuTorchEmbeddings;
   private loaded = false;
@@ -13,8 +16,8 @@ export class ExecuTorchEmbedAdapter implements Embeddings {
   constructor(sources: EmbedSources) {
     console.log('et_embed_create');
     this.inner = new ExecuTorchEmbeddings({
-      modelSource: sources.modelSource,
-      tokenizerSource: sources.tokenizerSource,
+      modelPath: toPlainPath(sources.modelSource),
+      tokenizerPath: toPlainPath(sources.tokenizerSource),
       onDownloadProgress: () => {},
     });
   }
